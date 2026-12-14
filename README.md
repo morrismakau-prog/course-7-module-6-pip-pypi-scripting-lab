@@ -146,3 +146,40 @@ After completing this lab, you will:
 ✅ Structure projects for portability and collaboration
 
 These scripting and packaging skills are essential for building automation tools and working in modern Python development workflows.
+
+---
+
+## My Solution
+
+### Setup
+
+```bash
+python -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python -m pytest
+```
+
+### Scripts
+
+| Command | What it does |
+|---|---|
+| `python lib/generate_log.py` | Writes `log_YYYYMMDD.txt` from a list of entries |
+| `python lib/fetch_data.py` | Uses `requests` to fetch a post and print its title |
+| `python task_cli.py add-task alice "Write report"` | Adds a task to alice's account |
+| `python task_cli.py complete-task alice 1` | Marks task 1 complete |
+| `python task_cli.py list-tasks alice` | Shows alice's tasks |
+
+### Design
+
+- `generate_log(data)` validates its input (must be a list), builds a dated filename,
+  writes one entry per line, prints a confirmation, and returns the filename.
+- `fetch_data()` wraps `requests.get` with a timeout and returns `{}` on any failure.
+- The task CLI uses OOP: `Task` and `User` (`lib/models.py`) hold behaviour, `TaskStore`
+  (`lib/storage.py`) saves to `tasks.json`, and `lib/cli.py` defines the `argparse` commands
+  and colour-coded terminal feedback with `colorama`.
+
+### Dependencies
+
+Installed with pip (`requests`, `colorama`, `pytest`) and recorded with
+`pip freeze > requirements.txt` so the environment can be reproduced.
