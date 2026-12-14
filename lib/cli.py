@@ -4,8 +4,17 @@ from __future__ import annotations
 import argparse
 import sys
 
-import colorama                      # third-party package installed with pip
-from colorama import Fore, Style
+try:
+    import colorama                  # third-party package installed with pip
+    from colorama import Fore, Style
+except ImportError:                  # still works (without colours) if it is missing
+    colorama = None
+
+    class Fore:
+        GREEN = CYAN = RED = ""
+
+    class Style:
+        RESET_ALL = ""
 
 from lib.models import User
 from lib.storage import TaskStore
@@ -83,7 +92,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    colorama.just_fix_windows_console()
+    if colorama is not None:
+        colorama.just_fix_windows_console()
     args = build_parser().parse_args(argv)
     store = TaskStore(args.data_file)
     try:

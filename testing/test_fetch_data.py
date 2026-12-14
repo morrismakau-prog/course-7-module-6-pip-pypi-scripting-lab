@@ -1,6 +1,8 @@
-import requests
+import pytest
 
-from lib import fetch_data as fd
+requests = pytest.importorskip("requests")  # skip, don't crash, if not installed
+
+from lib import fetch_data as fd  # noqa: E402
 
 
 class FakeResponse:
